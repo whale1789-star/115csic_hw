@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>115-1學生網頁設計作品展｜人氣票選平台</title>
+  <title>115-1網頁作品人氣票選</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
@@ -40,11 +40,11 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-sm">
-          W
+          V
         </div>
         <div>
-          <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">學生網頁作品人氣票選</h1>
-          <p class="text-xs text-slate-500 hidden sm:block">瀏覽作品並投下神聖的一票（每人限投一票）</p>
+          <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">網頁作品人氣票選</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">盲測匿名票選 • 每人限投一票</p>
         </div>
       </div>
 
@@ -63,45 +63,45 @@
     </div>
   </header>
 
-  <!-- 主視覺與活動說明區 -->
-  <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 text-white py-10 sm:py-14 px-4">
+  <!-- 主視覺與簡短規則區 -->
+  <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 text-white py-9 sm:py-12 px-4">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-3 text-center md:text-left">
+      <div class="space-y-2 text-center md:text-left">
         <span class="inline-block bg-white/15 text-indigo-100 text-xs font-semibold px-3 py-1 rounded-full tracking-wide">
-          WEB DESIGN SHOWCASE
+          BLIND VOTE
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black tracking-tight">
-          選出你心目中的最佳網頁作品！
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
+          以編號與實際體驗選出最佳作品
         </h2>
-        <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
-          點擊各組作品卡片上的「預覽網頁」實際操作體驗，完成 Google 帳號驗證後即可為最喜歡的作品投票。每人限投 1 票，系統即時統計公開票數。
+        <p class="text-indigo-100 text-sm sm:text-base max-w-xl">
+          點擊「預覽網頁」體驗內容後，登入 Google 帳號即可投票。每人限投 1 票，送出後不可更改。
         </p>
       </div>
 
       <!-- 統計數據小卡 -->
       <div class="flex gap-4 shrink-0">
-        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-4 text-center min-w-[110px]">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-3.5 text-center min-w-[105px]">
           <div id="stat-works" class="text-2xl sm:text-3xl font-black">0</div>
-          <div class="text-xs text-indigo-200 mt-1">參展作品數</div>
+          <div class="text-xs text-indigo-200 mt-1">作品總數</div>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-4 text-center min-w-[110px]">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-3.5 text-center min-w-[105px]">
           <div id="stat-votes" class="text-2xl sm:text-3xl font-black">0</div>
-          <div class="text-xs text-indigo-200 mt-1">總投票人次</div>
+          <div class="text-xs text-indigo-200 mt-1">總投票數</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 控制列：搜尋與排序切換 -->
+  <!-- 控制列：編號搜尋與排序切換 -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
-      <!-- 搜尋框 -->
-      <div class="relative flex-1 max-w-md">
+      <!-- 僅依編號搜尋 -->
+      <div class="relative flex-1 max-w-xs">
         <input
           type="text"
           id="search-input"
           oninput="renderWorks()"
-          placeholder="搜尋作品名稱、學生姓名或編號..."
+          placeholder="輸入作品編號搜尋（如 01）..."
           class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-sm"
         />
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +115,7 @@
           依編號排列
         </button>
         <button id="sort-votes" onclick="setSort('votes')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-          🔥 依人氣排行
+          🔥 依得票數
         </button>
       </div>
     </div>
@@ -124,7 +124,7 @@
     <div id="my-vote-banner" class="hidden mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="text-base">✅</span>
-        <span>您已完成投票！您投給了：<strong id="my-voted-title"></strong></span>
+        <span>您已完成投票！您投給了：<strong id="my-voted-number"></strong></span>
       </div>
       <span class="text-xs text-emerald-600 font-medium">每人限投一票</span>
     </div>
@@ -136,7 +136,7 @@
   </main>
 
   <footer class="border-t border-slate-200 bg-white mt-12 py-6 text-center text-xs text-slate-400">
-    學生網頁設計成果展示與投票系統 • 採用 Google 帳號驗證確保票選公平性
+    採用 Google 帳號驗證 • 每人限投一票
   </footer>
 
   <!-- Toast 通知訊息 -->
@@ -149,66 +149,42 @@
     import { getFirestore, doc, setDoc, collection, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     // ==========================================
-    // 1. 學生作品資料設定區（可直接修改此陣列增減作品）
+    // 1. 作品清單設定區（僅保留編號、作品網址與縮圖）
     // ==========================================
     const WORKS_DATA = [
       {
         id: "work_01",
         number: "01",
-        title: "高雄在地美食探索地圖",
-        author: "謝小布",
-        className: "資處二忠",
-        description: "整合高雄捷運沿線隱藏版小吃，提供價位篩選與店家營業資訊。",
         url: "https://example.com/work01",
         thumbnail: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: "work_02",
         number: "02",
-        title: "番茄鐘專注計時與待辦清單",
-        author: "謝中布",
-        className: "資處二忠",
-        description: "結合白噪音音效與讀書進度統計的極簡風時間管理網頁工具。",
         url: "https://example.com/work02",
         thumbnail: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: "work_03",
         number: "03",
-        title: "台灣保育類動物互動圖鑑",
-        author: "謝大布",
-        className: "資處二孝",
-        description: "介紹石虎、台灣黑熊等棲地現況，內建生態知識小測驗。",
         url: "https://example.com/work03",
         thumbnail: "https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: "work_04",
         number: "04",
-        title: "校園社團活動行事曆與報名網",
-        author: "謝迷布",
-        className: "資處二孝",
-        description: "提供各社團成果發表時間查詢與線上即時登記功能。",
         url: "https://example.com/work04",
         thumbnail: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: "work_05",
         number: "05",
-        title: "星際射擊小遊戲",
-        author: "謝巨布",
-        className: "資處二仁",
-        description: "使用純 HTML5 Canvas 與 css 開發的復古街機射擊遊戲。",
         url: "https://example.com/work05",
         thumbnail: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: "work_06",
         number: "06",
-        title: "日常碳足跡計算機",
-        author: "謝阿布",
-        className: "資處二仁",
-        description: "輸入每日通勤方式與飲食習慣，即時換算減碳建議與圖表。",
         url: "https://example.com/work06",
         thumbnail: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80"
       }
@@ -226,7 +202,6 @@
       appId: "YOUR_APP_ID"
     };
 
-    // 偵測是否已填入真實 Firebase 設定（方便預覽模式運作）
     const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
     let auth = null;
     let db = null;
@@ -239,10 +214,9 @@
       provider = new GoogleAuthProvider();
     }
 
-    // 全域狀態
     let currentUser = null;
-    let voteCounts = {};       // { work_01: 12, work_02: 8 ... }
-    let myVotedWorkId = null;  // 目前登入者投給哪一件作品
+    let voteCounts = {};
+    let myVotedWorkId = null;
     let currentSort = "default";
     let isSubmitting = false;
 
@@ -256,7 +230,6 @@
       showToast("已複製網址，請貼上至 Chrome 或 Safari 開啟");
     };
 
-    // 顯示 Toast 提示
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
@@ -264,7 +237,6 @@
       setTimeout(() => toast.classList.add("hidden"), 3200);
     }
 
-    // 監聽登入狀態與即時票數
     if (isFirebaseConfigured) {
       onAuthStateChanged(auth, (user) => {
         currentUser = user;
@@ -293,27 +265,24 @@
         renderWorks();
       });
     } else {
-      // 未設定 Firebase 時的展示預設值
       voteCounts = { work_01: 15, work_02: 23, work_03: 19, work_04: 11, work_05: 27, work_06: 14 };
       updateStats();
     }
 
-    // Google 登入
     window.loginWithGoogle = async () => {
       if (!isFirebaseConfigured) {
-        alert("目前為純前端畫面預覽模式。請先在程式碼中填入你的 Firebase 設定（firebaseConfig），即可啟用 Google 登入與真實投票功能！");
+        alert("目前為純前端畫面預覽模式。請先填入 firebaseConfig 以啟用 Google 登入與真實投票！");
         return;
       }
       try {
         await signInWithPopup(auth, provider);
-        showToast("登入成功！現在可以為喜歡的作品投票了");
+        showToast("登入成功！現在可以投票了");
       } catch (error) {
         console.error(error);
         showToast("登入取消或發生錯誤，請稍後再試");
       }
     };
 
-    // 登出
     window.logoutGoogle = async () => {
       if (!auth) return;
       await signOut(auth);
@@ -322,14 +291,13 @@
       showToast("已登出帳號");
     };
 
-    // 更新右上角登入 UI
     function updateAuthUI() {
       const authArea = document.getElementById("auth-area");
       if (currentUser) {
         authArea.innerHTML = `
           <div class="flex items-center gap-2.5 bg-slate-100 pl-1.5 pr-3 py-1 rounded-full border border-slate-200">
             <img src="${currentUser.photoURL || ''}" alt="avatar" class="w-7 h-7 rounded-full object-cover bg-indigo-200" />
-            <span class="text-xs font-bold text-slate-700 max-w-[100px] truncate">${currentUser.displayName || currentUser.email}</span>
+            <span class="text-xs font-bold text-slate-700 max-w-[110px] truncate">${currentUser.displayName || currentUser.email}</span>
           </div>
           <button onclick="logoutGoogle()" class="text-xs text-slate-500 hover:text-rose-600 font-medium px-2 py-1 transition">
             登出
@@ -350,26 +318,23 @@
       }
     }
 
-    // 更新頂部數據統計
     function updateStats() {
       document.getElementById("stat-works").textContent = WORKS_DATA.length;
       const totalVotes = Object.values(voteCounts).reduce((sum, n) => sum + n, 0);
       document.getElementById("stat-votes").textContent = totalVotes;
     }
 
-    // 更新「我已投票」提示條
     function updateMyVoteBanner() {
       const banner = document.getElementById("my-vote-banner");
       if (currentUser && myVotedWorkId) {
         const work = WORKS_DATA.find(w => w.id === myVotedWorkId);
-        document.getElementById("my-voted-title").textContent = work ? `#${work.number} ${work.title}` : myVotedWorkId;
+        document.getElementById("my-voted-number").textContent = work ? `#${work.number}` : myVotedWorkId;
         banner.classList.remove("hidden");
       } else {
         banner.classList.add("hidden");
       }
     }
 
-    // 切換排序方式
     window.setSort = (mode) => {
       currentSort = mode;
       const btnDefault = document.getElementById("sort-default");
@@ -385,31 +350,24 @@
       renderWorks();
     };
 
-    // 渲染作品卡片
     window.renderWorks = () => {
       const grid = document.getElementById("works-grid");
-      const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+      const keyword = document.getElementById("search-input").value.trim().replace(/^#/, "");
 
-      // 1. 關鍵字過濾
       let filtered = WORKS_DATA.filter(w =>
-        w.title.toLowerCase().includes(keyword) ||
-        w.author.toLowerCase().includes(keyword) ||
-        w.number.includes(keyword) ||
-        w.className.toLowerCase().includes(keyword)
+        keyword === "" || w.number.includes(keyword)
       );
 
-      // 2. 排序
       if (currentSort === "votes") {
         filtered.sort((a, b) => (voteCounts[b.id] || 0) - (voteCounts[a.id] || 0));
       } else {
         filtered.sort((a, b) => a.number.localeCompare(b.number));
       }
 
-      // 計算總票數（用於百分比進度條）
       const totalVotes = Object.values(voteCounts).reduce((sum, n) => sum + n, 0);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合「${keyword}」的作品</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">找不到編號包含「${keyword}」的作品</div>`;
         return;
       }
 
@@ -419,19 +377,17 @@
         const isMyChoice = myVotedWorkId === work.id;
         const hasVotedAny = Boolean(myVotedWorkId);
 
-        // 排行徽章（僅在人氣排行模式且有票數時顯示前 3 名）
         let rankBadge = "";
         if (currentSort === "votes" && count > 0 && index < 3) {
           const medals = ["🥇 第 1 名", "🥈 第 2 名", "🥉 第 3 名"];
           rankBadge = `<span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full">${medals[index]}</span>`;
         }
 
-        // 投票按鈕狀態樣式
         let voteBtnHtml = "";
         if (isMyChoice) {
           voteBtnHtml = `
             <button disabled class="flex-1 bg-emerald-600 text-white font-bold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 cursor-default shadow-sm">
-              <span>✓ 已投給此作品</span>
+              <span>✓ 已投此編號</span>
             </button>
           `;
         } else if (hasVotedAny) {
@@ -443,7 +399,7 @@
         } else {
           voteBtnHtml = `
             <button onclick="castVote('${work.id}')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-sm py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
-              <span>👍 投他一票</span>
+              <span>👍 投 #${work.number}</span>
             </button>
           `;
         }
@@ -452,29 +408,20 @@
           <article class="bg-white rounded-2xl border ${isMyChoice ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-slate-200'} overflow-hidden flex flex-col card-hover">
             <!-- 作品縮圖 -->
             <div class="relative aspect-video bg-slate-100 overflow-hidden group">
-              <img src="${work.thumbnail}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <span class="absolute top-3 left-3 bg-white/95 text-slate-800 font-black text-xs px-2.5 py-1 rounded-lg shadow-sm">
+              <img src="${work.thumbnail}" alt="作品 #${work.number}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute top-3 left-3 bg-white/95 text-slate-900 font-black text-sm px-3 py-1 rounded-lg shadow-sm">
                 #${work.number}
               </span>
               ${rankBadge}
             </div>
 
-            <!-- 作品資訊 -->
+            <!-- 票數與操作區 -->
             <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div>
-                <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-                  <span>${work.className} • ${work.author}</span>
-                </div>
-                <h3 class="font-bold text-lg text-slate-900 leading-snug mb-2">${work.title}</h3>
-                <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${work.description}</p>
-              </div>
-
-              <!-- 票數與得票率長條圖 -->
-              <div class="space-y-1.5 pt-2 border-t border-slate-100">
+              <div class="space-y-1.5">
                 <div class="flex items-baseline justify-between">
                   <span class="text-xs font-medium text-slate-500">目前得票</span>
                   <div>
-                    <span class="text-lg font-black text-indigo-600">${count}</span>
+                    <span class="text-xl font-black text-indigo-600">${count}</span>
                     <span class="text-xs text-slate-400 ml-1">票 (${pct}%)</span>
                   </div>
                 </div>
@@ -483,7 +430,6 @@
                 </div>
               </div>
 
-              <!-- 操作按鈕列 -->
               <div class="flex items-center gap-2.5 pt-1">
                 <a href="${work.url}" target="_blank" rel="noopener noreferrer"
                    class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1 shrink-0">
@@ -500,7 +446,6 @@
       }).join("");
     };
 
-    // 執行投票
     window.castVote = async (workId) => {
       if (!isFirebaseConfigured) {
         alert("目前為預覽畫面，請先填入 firebaseConfig 以啟用真實投票寫入！");
@@ -513,7 +458,7 @@
       if (myVotedWorkId || isSubmitting) return;
 
       const work = WORKS_DATA.find(w => w.id === workId);
-      if (!confirm(`確定要將票投給「#${work.number} ${work.title}」嗎？\n送出後將無法更改。`)) return;
+      if (!confirm(`確定要將票投給「#${work.number}」嗎？\n送出後將無法更改。`)) return;
 
       isSubmitting = true;
       try {
@@ -523,7 +468,7 @@
           displayName: currentUser.displayName || "",
           createdAt: serverTimestamp()
         });
-        showToast(`🎉 投票成功！已投給「${work.title}」`);
+        showToast(`🎉 投票成功！已投給 #${work.number}`);
       } catch (error) {
         console.error(error);
         alert("投票失敗，您可能已經投過票，或資料庫權限尚未設定完成。");
@@ -532,7 +477,6 @@
       }
     };
 
-    // 初始渲染
     renderWorks();
   </script>
 </body>
